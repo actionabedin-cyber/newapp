@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram Mini App</title>
+
+<!-- Telegram WebApp JS -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#38bdf8;
+}
+
+.card{
+    background:#1e293b;
+    padding:15px;
+    margin:15px auto;
+    border-radius:10px;
+    width:90%;
+    max-width:400px;
+}
+
+button{
+    padding:10px 20px;
+    background:#38bdf8;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0ea5e9;
+}
+</style>
+</head>
+<body>
+
+<h1>Welcome to Mini App 👋</h1>
+
+<div class="card">
+<p id="user">Loading Telegram User...</p>
+</div>
+
+<div class="card">
+<button onclick="watchAd()">Watch Ad</button>
+</div>
+
+<script>
+// Telegram WebApp setup
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+if(tg.initDataUnsafe?.user){
+    document.getElementById("user").innerText =
+        "Hello " + tg.initDataUnsafe.user.first_name + "!";
+} else {
+    document.getElementById("user").innerText = "Hello Guest!";
+}
+
+// Ad click simulation
+function watchAd(){
+    alert("Ad Showing... (replace this with your ad network code)");
+}
+</script>
+
+</body>
+</html>
